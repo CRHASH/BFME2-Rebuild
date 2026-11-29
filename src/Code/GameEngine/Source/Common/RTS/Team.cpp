@@ -1214,6 +1214,36 @@ bool Team::rva003A10DF(int playerIndex) const
 // FUNCTION: BFME2 0x003A1AA3 size=407 name=?rva003A1AA3@Team@@QAEHPBVThingTemplate@@PAVObjectTypes@@HM@Z evidence=?:placeholder tier=A
 
 // FUNCTION: BFME2 0x003A1C3A size=224 name=?evacuateTeam@Team@@QAEX_N@Z evidence=N:ledger tier=A
+void Team::evacuateTeam(bool tunnelsOnly)
+{
+	_STL::list<Object *> objectsToProcess;
+
+	for (DLINK_ITERATOR<Object> iter = iterate_TeamMemberList(); !iter.done(); iter.advance())
+	{
+		Object *obj = iter.cur();
+		if (!obj || obj->m_status.test(OBJECT_STATUS_DESTROYED) || obj->isEffectivelyDead())
+			continue;
+
+		ContainModuleInterface *cmi = obj->getContain();
+		if (cmi == NULL)
+			continue;
+
+		if (tunnelsOnly && cmi->asTunnelContain() == NULL)
+			continue;
+
+		if (cmi->getCount(false) > 0)
+			objectsToProcess.push_back(obj);
+	}
+
+	// Evacuate after collecting so containment changes cannot mutate the team list mid-walk.
+	for (_STL::list<Object *>::iterator objIt = objectsToProcess.begin(); objIt != objectsToProcess.end(); ++objIt)
+	{
+		ContainModuleInterface *cmi = (*objIt)->getContain();
+		if (cmi != NULL)
+			cmi->removeAllContained(false);
+	}
+	objectsToProcess.clear();
+}
 
 // FUNCTION: BFME2 0x003A1D1A size=587 name=?killTeam@Team@@QAEXXZ evidence=N:ledger tier=A
 
