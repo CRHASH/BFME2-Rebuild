@@ -274,6 +274,26 @@ void Eva::parseEvaEventID(INI *ini, void *, void *store, const void *)
 // FUNCTION: BFME2 0x001DF0F9 size=171 name=?init@Eva@@UAEXXZ evidence=N:ledger
 
 // FUNCTION: BFME2 0x001DF1A4 size=120 name=?reset@Eva@@QAEXXZ evidence=N:ledger
+void Eva::reset()
+{
+	m_allEventInfos = m_iniEventInfos;
+	m_eventNameMap = m_iniEventNameMap;
+	m_eventStatus.resize(m_allEventInfos.size());
+	m_delayedReports.clear();
+
+	std::vector<EvaEventStatus>::iterator status = m_eventStatus.begin();
+	const std::vector<EvaEventStatus>::iterator end = m_eventStatus.end();
+	for (; status != end; ++status)
+		status->clear();
+
+	if (m_unk0x78 == 0)
+		m_unk0x74 = 1;
+
+	m_enabled = true;
+	m_playedFrames.clear();
+	m_playedFramesPosition = m_playedFrames.end();
+	m_unk0x70 = 0;
+}
 
 // FUNCTION: BFME2 0x001DF42D size=635 name=?iniParseNewEvaEvent@Eva@@SAXPAVINI@@@Z evidence=N:ledger
 
