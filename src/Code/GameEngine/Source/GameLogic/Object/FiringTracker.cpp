@@ -12,6 +12,7 @@
 #include "GameLogic/Object.h"
 #include "Common/Xfer.h"
 #include "Common/ModelConditionFlags.h"
+#include "GameClient/CommandXlat.h"
 extern DisabledMaskType DISABLEDMASK_ALL;
 DisabledMaskType FiringTracker::getDisabledTypesToProcess() const
 {
@@ -96,6 +97,12 @@ void FiringTracker::xfer(Xfer *xfer)
 		TheAudio->xferAudioHandle(xfer, &m_audioHandle);
 }
 
+// Wrap Object::rva0028CFB2's raw word-pointer signature until Object.h takes ModelConditionFlags directly.
+static inline void clearAndSetModelConditionFlags(Object *obj, const ModelConditionFlags &clr, const ModelConditionFlags &set)
+{
+	obj->rva0028CFB2((const int *)&clr, (const int *)&set);
+}
+
 // FUNCTION: BFME2 0x004DEC88 size=179 name=?coolDown@FiringTracker@@AAEX_N@Z evidence=N:ledger tier=B hypothesis:Z
 void FiringTracker::coolDown(Bool force)
 {
@@ -120,7 +127,7 @@ void FiringTracker::coolDown(Bool force)
 		m_unk0x48.y = 0.0f;
 		m_unk0x48.z = 0.0f;
 	}
-	getObject()->rva0028CFB2((const int *)&clr, (const int *)&set);
+	clearAndSetModelConditionFlags(getObject(), clr, set);
 	m_consecutiveShots = 0;
 	m_victimID = INVALID_ID;
 }
@@ -152,6 +159,39 @@ UpdateSleepTime FiringTracker::update()
 }
 
 // FUNCTION: BFME2 0x004DEDD2 size=249 name=?speedUp@FiringTracker@@AAEXXZ evidence=N:ledger tier=B hypothesis:Z
+void FiringTracker::speedUp()
+{
+	ModelConditionFlags clr, set;
+	Object *self = getObject();
+
+	if (self->testWeaponBonusCondition(3))
+	{
+	}
+	else if (self->testWeaponBonusCondition(2))
+	{
+		DrawableList drawables;
+		drawables.push_back(self->getDrawable());
+		pickAndPlayUnitVoiceResponse(&drawables, (GameMessage::Type)2012, NULL);
+
+		self->setWeaponBonusCondition(3);
+		set.set(117);
+
+		self->clearWeaponBonusCondition(2);
+		clr.set(116);
+		clr.set(115);
+	}
+	else
+	{
+		self->setWeaponBonusCondition(2);
+		set.set(116);
+
+		self->clearWeaponBonusCondition(3);
+		clr.set(117);
+		clr.set(115);
+	}
+
+	clearAndSetModelConditionFlags(self, clr, set);
+}
 
 // FUNCTION: BFME2 0x004DEECB size=662 name=?shotFired@FiringTracker@@QAEXPBVWeapon@@W4ObjectID@@PBVCoord3D@@_N@Z evidence=X:retail PE exports class Coord3D: ??0Matrix4D@@QAE@ABVCoord3D@@@Z tier=B hypothesis:Z
 
