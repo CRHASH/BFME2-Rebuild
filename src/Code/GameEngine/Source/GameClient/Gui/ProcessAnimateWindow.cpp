@@ -675,6 +675,40 @@ void ProcessAnimateWindowSlideFromTopFast::initAnimateWindow(AnimateWindow *anim
 }
 
 // FUNCTION: BFME2 0x005C6106 size=232 name=?updateAnimateWindow@ProcessAnimateWindowSlideFromTop@@UAE_NPAVAnimateWindow@@@Z evidence=N:ledger
+bool ProcessAnimateWindowSlideFromTop::updateAnimateWindow(AnimateWindow *animWin)
+{
+	if (!animWin)
+		return true;
+	if (animWin->isFinished())
+		return true;
+	if (timeGetTime() < animWin->getStartTime())
+		return false;
+
+	GameWindow *win = animWin->getGameWindow();
+	if (!win)
+		return true;
+
+	ICoord2D curPos = animWin->getCurPos();
+	ICoord2D endPos = animWin->getEndPos();
+	Coord2D vel = animWin->getVel();
+	curPos.y += (Int)vel.y;
+	if (curPos.y > endPos.y)
+	{
+		curPos.y = endPos.y;
+		win->winSetPosition(curPos.x, curPos.y);
+		animWin->setFinished(true);
+		return true;
+	}
+	win->winSetPosition(curPos.x, curPos.y);
+	animWin->setCurPos(curPos);
+
+	if (endPos.y - curPos.y <= m_slowDownThreshold)
+		vel.y *= m_slowDownRatio;
+	if (vel.y < 1.0f)
+		vel.y = 1.0f;
+	animWin->setVel(vel);
+	return false;
+}
 
 
 // FUNCTION: BFME2 0x005C61EE size=234 name=?reverseAnimateWindow@ProcessAnimateWindowSlideFromTopFast@@UAE_NPAVAnimateWindow@@@Z evidence=N:ledger
