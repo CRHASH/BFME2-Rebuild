@@ -7,6 +7,13 @@
 // Hypothesis rules: hypothesis:K, hypothesis:Z, hypothesis:name:Z, hypothesis:padding
 #include "WW3D2/MaterialPassClass.h"
 // FUNCTION: BFME2 0x0013EDD0 size=104 name=??0MaterialPassClass@@QAE@XZ evidence=N:ledger tier=B hypothesis:name:Z
+MaterialPassClass::MaterialPassClass(void) :
+	Shader(0),
+	Material(0),
+	Flag30(true),
+	Field34(0)
+{
+}
 
 // FUNCTION: BFME2 0x0013EE40 size=112 name=??1MaterialPassClass@@UAE@XZ evidence=N:ledger tier=B hypothesis:Z
 
