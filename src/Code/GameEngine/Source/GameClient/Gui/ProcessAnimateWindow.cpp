@@ -177,6 +177,48 @@ void ProcessAnimateWindowSlideFromLeft::initAnimateWindow(AnimateWindow *animWin
 
 
 // FUNCTION: BFME2 0x005C54BC size=233 name=?reverseAnimateWindow@ProcessAnimateWindowSlideFromLeft@@UAE_NPAVAnimateWindow@@@Z evidence=N:ledger
+bool ProcessAnimateWindowSlideFromLeft::reverseAnimateWindow(AnimateWindow *animWin)
+{
+	if (!animWin)
+		return true;
+	if (animWin->isFinished())
+		return true;
+	if (timeGetTime() < animWin->getStartTime())
+		return false;
+
+	GameWindow *win = animWin->getGameWindow();
+	if (!win)
+		return true;
+
+	// Slide back toward the start position off the left edge, speeding up once past
+	// the slow-down distance from the end.
+	ICoord2D curPos = animWin->getCurPos();
+	ICoord2D startPos = animWin->getStartPos();
+	Coord2D vel = animWin->getVel();
+	curPos.x += (Int)vel.x;
+	if (curPos.x < startPos.x)
+	{
+		animWin->setFinished(true);
+		win->winSetPosition(startPos.x, curPos.y);
+		return true;
+	}
+	win->winSetPosition(curPos.x, curPos.y);
+	animWin->setCurPos(curPos);
+
+	ICoord2D endPos = animWin->getEndPos();
+	Real speed;
+	if (endPos.x - curPos.x <= m_slowDownThreshold)
+		speed = vel.x * m_speedUpRatio;
+	else
+		speed = -m_maxVel.x;
+	if (speed < -m_maxVel.x)
+		speed = -m_maxVel.x;
+	Coord2D newVel;
+	newVel.x = speed;
+	newVel.y = vel.y;
+	animWin->setVel(newVel);
+	return false;
+}
 
 
 // FUNCTION: BFME2 0x005C55A5 size=63 name=??0ProcessAnimateWindowSlideFromTop@@QAE@XZ evidence=N:ledger
