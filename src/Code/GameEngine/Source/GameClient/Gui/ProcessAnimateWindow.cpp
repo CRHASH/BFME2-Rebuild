@@ -280,6 +280,41 @@ void ProcessAnimateWindowSlideFromBottom::initAnimateWindow(AnimateWindow *animW
 }
 
 // FUNCTION: BFME2 0x005C57C4 size=228 name=?updateAnimateWindow@ProcessAnimateWindowSlideFromBottom@@UAE_NPAVAnimateWindow@@@Z evidence=N:ledger
+bool ProcessAnimateWindowSlideFromBottom::updateAnimateWindow(AnimateWindow *animWin)
+{
+	if (!animWin)
+		return true;
+	if (animWin->isFinished())
+		return true;
+	if (timeGetTime() < animWin->getStartTime())
+		return false;
+
+	GameWindow *win = animWin->getGameWindow();
+	if (!win)
+		return true;
+
+	// Slide up toward the resting position, slowing down near the end.
+	ICoord2D curPos = animWin->getCurPos();
+	ICoord2D endPos = animWin->getEndPos();
+	Coord2D vel = animWin->getVel();
+	curPos.y += (Int)vel.y;
+	if (curPos.y < endPos.y)
+	{
+		curPos.y = endPos.y;
+		animWin->setFinished(true);
+		win->winSetPosition(curPos.x, curPos.y);
+		return true;
+	}
+	win->winSetPosition(curPos.x, curPos.y);
+	animWin->setCurPos(curPos);
+
+	if (curPos.y - endPos.y <= m_slowDownThreshold)
+		vel.y *= m_slowDownRatio;
+	if (vel.y >= -1.0f)
+		vel.y = -1.0f;
+	animWin->setVel(vel);
+	return false;
+}
 
 
 // FUNCTION: BFME2 0x005C58A8 size=232 name=?reverseAnimateWindow@ProcessAnimateWindowSlideFromBottom@@UAE_NPAVAnimateWindow@@@Z evidence=N:ledger
