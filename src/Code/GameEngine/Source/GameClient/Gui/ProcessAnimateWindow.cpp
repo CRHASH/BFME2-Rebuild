@@ -206,15 +206,14 @@ bool ProcessAnimateWindowSlideFromLeft::reverseAnimateWindow(AnimateWindow *anim
 	animWin->setCurPos(curPos);
 
 	ICoord2D endPos = animWin->getEndPos();
-	Real speed;
 	if (endPos.x - curPos.x <= m_slowDownThreshold)
-		speed = vel.x * m_speedUpRatio;
+		vel.x *= m_speedUpRatio;
 	else
-		speed = -m_maxVel.x;
-	if (speed < -m_maxVel.x)
-		speed = -m_maxVel.x;
+		vel.x = -m_maxVel.x;
+	if (vel.x < -m_maxVel.x)
+		vel.x = -m_maxVel.x;
 	Coord2D newVel;
-	newVel.x = speed;
+	newVel.x = vel.x;
 	newVel.y = vel.y;
 	animWin->setVel(newVel);
 	return false;
