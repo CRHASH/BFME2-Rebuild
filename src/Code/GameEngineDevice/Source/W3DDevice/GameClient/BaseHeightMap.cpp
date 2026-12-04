@@ -8,6 +8,7 @@
 // Portions derived from Command & Conquer Generals and Command & Conquer Generals Zero Hour, (c) Electronic Arts Inc., GPL-3.0-or-later; see LICENSE and NOTICE.
 #include "GameClient/W3DBibBuffer.h"
 #include "WWMath/PlaneClass.h"
+#include "WWMath/wwmath.h"
 #include "WWMath/Matrix4.h"
 #include "WWMath/CastResultStruct.h"
 #include "GameClient/BaseHeightMapRenderObjClass.h"
@@ -372,6 +373,29 @@ bool PlaneClass::Compute_Intersection(const Vector3 &p0, const Vector3 &p1, floa
 // FUNCTION: BFME2 0x000693AE size=245 name=?drawScorches@BaseHeightMapRenderObjClass@@QAEXXZ evidence=N:ledger tier=A
 
 // FUNCTION: BFME2 0x00069AF5 size=215 name=?Get_Obj_Space_Bounding_Sphere@BaseHeightMapRenderObjClass@@UBEXAAVSphereClass@@@Z evidence=N:ledger tier=A
+void BaseHeightMapRenderObjClass::Get_Obj_Space_Bounding_Sphere(SphereClass &sphere) const
+{
+	Int x = 0;
+	Int y = 0;
+	if (m_map)
+	{
+		x = m_map->getXExtent();
+		y = m_map->getYExtent();
+	}
+	Vector3 objSpaceCenter(
+		(float)x * 0.5f * MAP_XY_FACTOR,
+		(float)y * 0.5f * MAP_XY_FACTOR,
+		(float)m_minHeight + (m_maxHeight - m_minHeight) * 0.5f);
+	float length = WWMath::Sqrt(objSpaceCenter.Length2());
+
+	if (m_map)
+	{
+		objSpaceCenter.X += m_map->m_drawOriginX * MAP_XY_FACTOR;
+		objSpaceCenter.Y += m_map->m_drawOriginY * MAP_XY_FACTOR;
+	}
+	sphere.Center = objSpaceCenter;
+	sphere.Radius = length;
+}
 
 // FUNCTION: BFME2 0x00069BCC size=147 name=?Get_Obj_Space_Bounding_Box@BaseHeightMapRenderObjClass@@UBEXAAVAABoxClass@@@Z evidence=N:ledger tier=A
 void BaseHeightMapRenderObjClass::Get_Obj_Space_Bounding_Box(AABoxClass &box) const
