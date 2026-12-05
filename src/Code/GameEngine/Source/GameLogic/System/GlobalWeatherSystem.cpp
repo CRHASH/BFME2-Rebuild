@@ -65,6 +65,11 @@ void GlobalWeatherSystem::updateWeatherSound()
 }
 
 // FUNCTION: BFME2 0x0031852F size=42 name=?rva0031852F@Rva0031852F@@QAEPAXI@Z evidence=?:placeholder tier=B hypothesis:mm1-held-object-same-path
+template<>
+const char *BitFlags<15>::getBitNameIfSet(UnsignedInt bit) const
+{
+	return test(bit) ? s_bitNameList[bit] : NULL;
+}
 
 // FUNCTION: BFME2 0x00318588 size=133 name=??0GlobalWeatherSystem@@QAE@XZ evidence=N:ledger tier=B hypothesis:mm1-held-object-same-path
 GlobalWeatherSystem::GlobalWeatherSystem() :
@@ -132,6 +137,18 @@ void GlobalWeatherSystem::loadPostProcess()
 }
 
 // FUNCTION: BFME2 0x003187A8 size=95 name=?rva003187A8@Rva003187A8Owner@@QAEXPAVRva003187A8Xfer@@@Z evidence=?:placeholder tier=B hypothesis:mm1-held-object-same-path
+template<>
+void BitFlags<15>::xferCRCBytes(Xfer *xfer)
+{
+	UnsignedByte bytes[(15 + 7) / 8];
+	memset(bytes, 0, sizeof(bytes));
+	for (Int i = 0; i < 15; ++i)
+	{
+		if (test(i))
+			bytes[i / 8] |= (UnsignedByte)(1 << (i % 8));
+	}
+	xfer->XferRawBytes(bytes, sizeof(bytes));
+}
 
 // FUNCTION: BFME2 0x003189AD size=218 name=?rva003189AD@GlobalWeatherSystem@@QAEXPAVXfer@@@Z evidence=S:strong (vtable-slot|wb-file) tier=B hypothesis:mm1-held-object-same-path
 void GlobalWeatherSystem::xfer(Xfer *xfer)
