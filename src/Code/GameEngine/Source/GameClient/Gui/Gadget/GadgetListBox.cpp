@@ -480,19 +480,19 @@ void Rva003248F5Show(GameWindow *window, bool show)
 {
 	if (window == 0)
 		return;
-	GameWindow *part = GadgetComboBoxGetEditBox(window);
+	GameWindow *part = GadgetListBoxGetSlider(window);
+	if (part != 0)
+	{
+		if (part->winIsHidden() != show)
+			part->winHide(show);
+	}
+	part = GadgetListBoxGetUpButton(window);
 	if (part != 0)
 	{
 		if (part->winIsHidden() != show)
 			part->winHide(show);
 	}
 	part = GadgetListBoxGetDownButton(window);
-	if (part != 0)
-	{
-		if (part->winIsHidden() != show)
-			part->winHide(show);
-	}
-	part = GadgetListBoxGetSlider(window);
 	if (part != 0)
 	{
 		if (part->winIsHidden() != show)

@@ -36,20 +36,19 @@ struct GadgetComboBoxData
 	GadgetComboBoxField *m_field;	// +0x14 (the edit field mirrors the two values above)
 	UnsignedByte m_gap0x18[0x8];
 	Int m_length;		// +0x20 (GetLength reads it)
-	GameWindow *m_editBox;		// +0x24 (GetEditBox reads it)
-	GameWindow *m_dropDownButton;	// +0x28 (a second child; name not yet confirmed)
+	GameWindow *m_dropDownButton;	// +0x24 (GetDropDownButton reads it)
+	GameWindow *m_editBox;		// +0x28 (GetEditBox reads it)
 	GameWindow *m_listBox;		// +0x2C (GetListBox reads it)
 	UnsignedByte m_gap0x30[0x4];	// the struct is 0x34 bytes (the script parser template)
 };
 
-class BfmeKeyLC;
-void * bfmeGo925A(BfmeKeyLC *);	// 0x002C0315 (the map's spelling): the combo box's list box child, data +0x2C
-void GadgetComboDisableEntry(BfmeKeyLC *, int, unsigned char);	// 0x00322714
+void GadgetComboDisableEntry(GameWindow *, int, unsigned char);	// 0x00322714
 int Rva00322910(GameWindow *);	// 0x00322910: the selected position, or -1 without a window
 void Rva003229C5Hide(GameWindow *);	// 0x003229C5: hides the drop-down list and restores the combo box height
 int Rva00322E19Add(GameWindow *, UnicodeString, int);	// 0x00322E19: GCM message 0x4023 (the sibling of AddEntry)
-GameWindow * GadgetComboBoxGetEditBox(GameWindow *);	// 0x002C02FE
-GameWindow * GadgetComboBoxGetListBox(GameWindow *);	// 0x002C032C
+GameWindow * GadgetComboBoxGetDropDownButton(GameWindow *);	// 0x002C02FE
+GameWindow * GadgetComboBoxGetListBox(GameWindow *);	// 0x002C0315
+GameWindow * GadgetComboBoxGetEditBox(GameWindow *);	// 0x002C032C
 void GadgetComboBoxSetColors(GameWindow *, int, int, int, int, int, int, int, int, int, int, int, int);	// 0x00322463
 void GadgetComboBoxSetIsEditable(GameWindow *, bool);	// 0x00322660
 void GadgetComboBoxSetValidationFlags(GameWindow *, int);	// 0x00322699

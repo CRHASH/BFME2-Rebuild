@@ -229,7 +229,7 @@ void AptMpGameSetup::PlayerTooltip(GameWindow *window, WinInstanceData *, unsign
 	int selected = -1;
 	for (int i = 0; i < 8; ++i)
 	{
-		if (window != 0 && window == GadgetComboBoxGetListBox(((AptMpGameSetup *)g_Va00E0333C)->m_playerCombo[i]))
+		if (window != 0 && window == GadgetComboBoxGetEditBox(((AptMpGameSetup *)g_Va00E0333C)->m_playerCombo[i]))
 		{
 			selected = i;
 			break;
@@ -404,7 +404,7 @@ void AptMpGameSetup::ChangePlayerSelection(int slot, int value)
 		GameWindow *combo = m_playerCombo[slot];
 		if (combo != 0)
 		{
-			GameWindow *list = (GameWindow *)bfmeGo925A((BfmeKeyLC *)combo);
+			GameWindow *list = GadgetComboBoxGetListBox(combo);
 			int count = GadgetListBoxGetNumEntries(list);
 			for (int entry = 0; entry < count; ++entry)
 			{
@@ -1231,7 +1231,7 @@ void AptMpGameSetup::UpdatePlayerTemplateDisplay(int slot)
 			Rva00322E19Add(combo, text, 0);
 		return;
 	}
-	GameWindow *listBox = (GameWindow *)bfmeGo925A((BfmeKeyLC *)combo);
+	GameWindow *listBox = GadgetComboBoxGetListBox(combo);
 	int count = GadgetListBoxGetNumEntries(listBox);
 	int selected;
 	GadgetComboBoxGetSelectedPos(combo, &selected);

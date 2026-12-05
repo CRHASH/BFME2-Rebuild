@@ -16,6 +16,7 @@
 #include "GameClient/GadgetCheckBox.h"
 #include "GameClient/GadgetRadioButton.h"
 #include "GameClient/GadgetListBox.h"
+#include "GameClient/GadgetComboBox.h"
 #include "GameClient/GadgetTabControl.h"
 #include "GameClient/WindowLayout.h"
 #include "GameClient/GameWindowCreationData.h"
@@ -28,6 +29,151 @@ extern GameWindowTransitionsHandler *TheTransitionHandler;
 // Tier B; object=O002C08EF evidence=Z flags=align=U;ehform=EH_prolog
 // Extent is a hypothesis; only Object VERIFIED establishes recovery.
 // Edges: left=unknown-rows right=unknown-rows
+static inline GadgetListBoxData *getListBoxData(GameWindow *window)
+{
+	return static_cast<GadgetListBoxData *>(window->winGetUserData());
+}
+static inline GadgetComboBoxData *getComboBoxData(GameWindow *window)
+{
+	return static_cast<GadgetComboBoxData *>(window->winGetUserData());
+}
+// FUNCTION: BFME2 0x002C02A0 size=16 name=?Rva002C02A0@@YAHPAVGameWindow@@PBVImage@@@Z evidence=?:placeholder tier=B hypothesis:mm1-gap-unit
+int Rva002C02A0(GameWindow *window, const Image *image)
+{
+	return window->winSetEnabledImage(4, image);
+}
+// FUNCTION: BFME2 0x002C02B0 size=16 name=?Rva002C02B0@@YAHPAVGameWindow@@PBVImage@@@Z evidence=?:placeholder tier=B hypothesis:mm1-gap-unit
+int Rva002C02B0(GameWindow *window, const Image *image)
+{
+	return window->winSetDisabledImage(4, image);
+}
+// FUNCTION: BFME2 0x002C02C0 size=16 name=?Rva002C02C0@@YAHPAVGameWindow@@PBVImage@@@Z evidence=?:placeholder tier=B hypothesis:mm1-gap-unit
+int Rva002C02C0(GameWindow *window, const Image *image)
+{
+	return window->winSetHiliteImage(4, image);
+}
+// FUNCTION: BFME2 0x002C02D0 size=23 name=?GadgetListBoxGetUpButton@@YAPAVGameWindow@@PAV1@@Z evidence=N:ledger tier=B hypothesis:mm1-gap-unit
+GameWindow *GadgetListBoxGetUpButton(GameWindow *listBox)
+{
+	GadgetListBoxData *data = getListBoxData(listBox);
+	if (data && data->m_upButton)
+		return data->m_upButton;
+	return 0;
+}
+// FUNCTION: BFME2 0x002C02E7 size=23 name=?GadgetListBoxGetDownButton@@YAPAVGameWindow@@PAV1@@Z evidence=N:ledger tier=B hypothesis:mm1-gap-unit
+GameWindow *GadgetListBoxGetDownButton(GameWindow *listBox)
+{
+	GadgetListBoxData *data = getListBoxData(listBox);
+	if (data && data->m_downButton)
+		return data->m_downButton;
+	return 0;
+}
+// FUNCTION: BFME2 0x002C02FE size=23 name=?GadgetComboBoxGetDropDownButton@@YAPAVGameWindow@@PAV1@@Z evidence=N:ledger tier=B hypothesis:mm1-gap-unit
+GameWindow *GadgetComboBoxGetDropDownButton(GameWindow *comboBox)
+{
+	GadgetComboBoxData *data = getComboBoxData(comboBox);
+	if (data && data->m_dropDownButton)
+		return data->m_dropDownButton;
+	return 0;
+}
+// FUNCTION: BFME2 0x002C0315 size=23 name=?GadgetComboBoxGetListBox@@YAPAVGameWindow@@PAV1@@Z evidence=N:ledger tier=B hypothesis:mm1-gap-unit
+GameWindow *GadgetComboBoxGetListBox(GameWindow *comboBox)
+{
+	GadgetComboBoxData *data = getComboBoxData(comboBox);
+	if (data && data->m_listBox)
+		return data->m_listBox;
+	return 0;
+}
+// FUNCTION: BFME2 0x002C032C size=23 name=?GadgetComboBoxGetEditBox@@YAPAVGameWindow@@PAV1@@Z evidence=N:ledger tier=B hypothesis:mm1-gap-unit
+GameWindow *GadgetComboBoxGetEditBox(GameWindow *comboBox)
+{
+	GadgetComboBoxData *data = getComboBoxData(comboBox);
+	if (data && data->m_editBox)
+		return data->m_editBox;
+	return 0;
+}
+// FUNCTION: BFME2 0x002C0343 size=16 name=?Rva002C0343@@YAHPAVGameWindow@@H@Z evidence=?:placeholder tier=B hypothesis:mm1-gap-unit
+int Rva002C0343(GameWindow *window, int color)
+{
+	return window->winSetEnabledColor(4, color);
+}
+// FUNCTION: BFME2 0x002C0353 size=16 name=?Rva002C0353@@YAHPAVGameWindow@@H@Z evidence=?:placeholder tier=B hypothesis:mm1-gap-unit
+int Rva002C0353(GameWindow *window, int color)
+{
+	return window->winSetEnabledBorderColor(4, color);
+}
+// FUNCTION: BFME2 0x002C0363 size=16 name=?Rva002C0363@@YAHPAVGameWindow@@PBVImage@@@Z evidence=?:placeholder tier=B hypothesis:mm1-gap-unit
+int Rva002C0363(GameWindow *window, const Image *image)
+{
+	return window->winSetEnabledImage(5, image);
+}
+// FUNCTION: BFME2 0x002C0373 size=16 name=?Rva002C0373@@YAHPAVGameWindow@@PBVImage@@@Z evidence=?:placeholder tier=B hypothesis:mm1-gap-unit
+int Rva002C0373(GameWindow *window, const Image *image)
+{
+	return window->winSetEnabledImage(6, image);
+}
+// FUNCTION: BFME2 0x002C0383 size=16 name=?Rva002C0383@@YAHPAVGameWindow@@PBVImage@@@Z evidence=?:placeholder tier=B hypothesis:mm1-gap-unit
+int Rva002C0383(GameWindow *window, const Image *image)
+{
+	return window->winSetEnabledImage(7, image);
+}
+// FUNCTION: BFME2 0x002C0393 size=16 name=?Rva002C0393@@YAHPAVGameWindow@@H@Z evidence=?:placeholder tier=B hypothesis:mm1-gap-unit
+int Rva002C0393(GameWindow *window, int color)
+{
+	return window->winSetDisabledColor(4, color);
+}
+// FUNCTION: BFME2 0x002C03A3 size=16 name=?Rva002C03A3@@YAHPAVGameWindow@@H@Z evidence=?:placeholder tier=B hypothesis:mm1-gap-unit
+int Rva002C03A3(GameWindow *window, int color)
+{
+	return window->winSetDisabledBorderColor(4, color);
+}
+// FUNCTION: BFME2 0x002C03B3 size=16 name=?Rva002C03B3@@YAHPAVGameWindow@@PBVImage@@@Z evidence=?:placeholder tier=B hypothesis:mm1-gap-unit
+int Rva002C03B3(GameWindow *window, const Image *image)
+{
+	return window->winSetDisabledImage(5, image);
+}
+// FUNCTION: BFME2 0x002C03C3 size=16 name=?Rva002C03C3@@YAHPAVGameWindow@@PBVImage@@@Z evidence=?:placeholder tier=B hypothesis:mm1-gap-unit
+int Rva002C03C3(GameWindow *window, const Image *image)
+{
+	return window->winSetDisabledImage(6, image);
+}
+// FUNCTION: BFME2 0x002C03D3 size=16 name=?Rva002C03D3@@YAHPAVGameWindow@@PBVImage@@@Z evidence=?:placeholder tier=B hypothesis:mm1-gap-unit
+int Rva002C03D3(GameWindow *window, const Image *image)
+{
+	return window->winSetDisabledImage(7, image);
+}
+// FUNCTION: BFME2 0x002C03E3 size=16 name=?Rva002C03E3@@YAHPAVGameWindow@@H@Z evidence=?:placeholder tier=B hypothesis:mm1-gap-unit
+int Rva002C03E3(GameWindow *window, int color)
+{
+	return window->winSetHiliteColor(4, color);
+}
+// FUNCTION: BFME2 0x002C03F3 size=16 name=?Rva002C03F3@@YAHPAVGameWindow@@H@Z evidence=?:placeholder tier=B hypothesis:mm1-gap-unit
+int Rva002C03F3(GameWindow *window, int color)
+{
+	return window->winSetHiliteBorderColor(4, color);
+}
+// FUNCTION: BFME2 0x002C0403 size=16 name=?Rva002C0403@@YAHPAVGameWindow@@PBVImage@@@Z evidence=?:placeholder tier=B hypothesis:mm1-gap-unit
+int Rva002C0403(GameWindow *window, const Image *image)
+{
+	return window->winSetHiliteImage(5, image);
+}
+// FUNCTION: BFME2 0x002C0413 size=16 name=?Rva002C0413@@YAHPAVGameWindow@@PBVImage@@@Z evidence=?:placeholder tier=B hypothesis:mm1-gap-unit
+int Rva002C0413(GameWindow *window, const Image *image)
+{
+	return window->winSetHiliteImage(6, image);
+}
+// FUNCTION: BFME2 0x002C0423 size=16 name=?Rva002C0423@@YAHPAVGameWindow@@PBVImage@@@Z evidence=?:placeholder tier=B hypothesis:mm1-gap-unit
+int Rva002C0423(GameWindow *window, const Image *image)
+{
+	return window->winSetHiliteImage(7, image);
+}
+// FUNCTION: BFME2 0x002C0433 size=42 name=?GadgetButtonSetEnabledImage_Rva002C0433@@YAXPAVGameWindow@@PBVImage@@@Z evidence=?:placeholder tier=B hypothesis:mm1-gap-unit
+void GadgetButtonSetEnabledImage_Rva002C0433(GameWindow *window, const Image *image)
+{
+	window->winSetEnabledImage(0, image);
+	window->winSetEnabledImage(5, 0);
+	window->winSetEnabledImage(6, 0);
+}
 // FUNCTION: BFME2 0x002C045D size=42 name=?GadgetButtonSetEnabledImage123_Rva002C045D@@YAXPAVGameWindow@@PBVImage@@@Z evidence=?:placeholder tier=B hypothesis:mm1-neighbour-callers
 void GadgetButtonSetEnabledImage123_Rva002C045D(GameWindow *g, const Image *image)
 {
