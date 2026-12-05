@@ -8803,21 +8803,21 @@
       "rva": "0x000065B8",
       "size": 18,
       "section": ".text",
-      "role": "owned",
+      "role": "comdat",
       "parent_rva": "",
       "fold_group": "",
       "name": "??4AsciiString@@QAEAAV0@PBD@Z",
       "name_evidence": "N:ledger",
       "confidence": "medium",
       "evidence": "?:no-compiler-generated-signal;N:special-member(may be implicit);O:placed-with-own-class",
-      "object_id": "O000055B0",
+      "object_id": "O003CF6B7",
       "object_evidence": "X:closure",
       "parent_rvas": "",
       "parent_evidence": "",
       "depends_on": "L3:+K-callers",
       "weakest_link": "K",
       "parent": null,
-      "object": "O000055B0",
+      "object": "O003CF6B7",
       "accepted_names": [
         "??4AsciiString@@QAEAAV0@PBD@Z"
       ],
@@ -262559,7 +262559,8 @@
       "parent": null,
       "object": "O0011CC60",
       "accepted_names": [
-        "?BFME2Set_Texture@@YAXIABUBFME2TextureRef@@@Z"
+        "?BFME2Set_Texture@@YAXIABUBFME2TextureRef@@@Z",
+        "?Set_Texture@DXWrapper@@SAXIABVTextureBaseClass@@@Z"
       ],
       "seed_tier": "A",
       "membership_hypothesis": null
@@ -510802,7 +510803,9 @@
       "object": "O0022244D",
       "accepted_names": [
         "?rva00222A53@AptPlayer@@QAEEXZ",
-        "?rva00222A53@Rva00222A8BTarget@@QAEEXZ"
+        "?rva00222A53@Rva00222A8BTarget@@QAEEXZ",
+        "?rva00222A53@AptPlayer@@QAE_NXZ",
+        "?isActive@AptPlayer@@QAE_NXZ"
       ],
       "seed_tier": "A",
       "membership_hypothesis": null
@@ -624623,7 +624626,8 @@
       "parent": null,
       "object": "O0029A224",
       "accepted_names": [
-        "?isRadarWindow@Radar@@QAEHPAVGameWindow@@@Z"
+        "?isRadarWindow@Radar@@QAEHPAVGameWindow@@@Z",
+        "?isRadarWindow@Radar@@QAE_NPAVGameWindow@@@Z"
       ],
       "seed_tier": "B",
       "membership_hypothesis": "hypothesis:name:invented"
@@ -635259,7 +635263,8 @@
       "object": "O002A79A9",
       "accepted_names": [
         "?bfmePickRV@PlayerList@@QAEPAVBfmeMemberRV@@XZ",
-        "?bfmePickRV@BfmeThingRV@@QAEPAVBfmeMemberRV@@XZ"
+        "?bfmePickRV@BfmeThingRV@@QAEPAVBfmeMemberRV@@XZ",
+        "?bfmePickRV@PlayerList@@QAEPAVPlayer@@XZ"
       ],
       "seed_tier": "A",
       "membership_hypothesis": null
@@ -793378,7 +793383,9 @@
       "object": "O00354EF6",
       "accepted_names": [
         "?rva0035538C@AiOrdersManager@@QAEPAXABVCoord3D@@HPBV?$list@PAVCreateAHeroData@@V?$allocator@PAVCreateAHeroData@@@_STL@@@_STL@@@Z",
-        "?rva0035538C@AiOrdersManager@@QAEPAXABUCoord3D@@HPBV?$list@PAVCreateAHeroData@@V?$allocator@PAVCreateAHeroData@@@_STL@@@_STL@@@Z"
+        "?rva0035538C@AiOrdersManager@@QAEPAXABUCoord3D@@HPBV?$list@PAVCreateAHeroData@@V?$allocator@PAVCreateAHeroData@@@_STL@@@_STL@@@Z",
+        "?rva0035538C@AiOrdersManager@@QAEPAXABVCoord3D@@HPBV?$list@W4ObjectID@@V?$FreelistAllocator@W4ObjectID@@@@@_STL@@@Z",
+        "?rva0035538C@AiOrdersManager@@QAEPAXABUCoord3D@@HPBV?$list@W4ObjectID@@V?$FreelistAllocator@W4ObjectID@@@@@_STL@@@Z"
       ],
       "seed_tier": "B",
       "membership_hypothesis": "hypothesis:cohesion",
@@ -910013,7 +910020,8 @@
       "parent": null,
       "object": "O003E3C66",
       "accepted_names": [
-        "?evaluateMultiplayerPlayerDefeat@@YAHXZ"
+        "?evaluateMultiplayerPlayerDefeat@@YAHXZ",
+        "?evaluateMultiplayerPlayerDefeat@@YA_NXZ"
       ],
       "seed_tier": "A",
       "membership_hypothesis": null
@@ -910339,7 +910347,8 @@
       "parent": null,
       "object": "O003E3C66",
       "accepted_names": [
-        "?Rva003E4C77Get@@YAHXZ"
+        "?Rva003E4C77Get@@YAHXZ",
+        "?Rva003E4C77Get@@YA_NXZ"
       ],
       "seed_tier": "A",
       "membership_hypothesis": null
@@ -910792,7 +910801,8 @@
       "parent": null,
       "object": "O003E3C66",
       "accepted_names": [
-        "?bfmeGo939D@@YGHD@Z"
+        "?bfmeGo939D@@YGHD@Z",
+        "?bfmeGo939D@@YG_ND@Z"
       ],
       "seed_tier": "A",
       "membership_hypothesis": null
@@ -910893,7 +910903,8 @@
       "parent": "0x0043C99A",
       "object": "O003E3C66",
       "accepted_names": [
-        "?Rva003E54A3@@YAHXZ"
+        "?Rva003E54A3@@YAHXZ",
+        "?Rva003E54A3@@YA_NXZ"
       ],
       "seed_tier": "A",
       "membership_hypothesis": null
@@ -911694,7 +911705,8 @@
       "parent": null,
       "object": "O003E3C66",
       "accepted_names": [
-        "?evaluateTeamCreated@ScriptConditions@@IAEEPAVParameter@@@Z"
+        "?evaluateTeamCreated@ScriptConditions@@IAEEPAVParameter@@@Z",
+        "?evaluateTeamCreated@ScriptConditions@@IAE_NPAVParameter@@@Z"
       ],
       "seed_tier": "A",
       "membership_hypothesis": null
@@ -998755,7 +998767,8 @@
       "parent": null,
       "object": "O0043C6EA",
       "accepted_names": [
-        "?Rva0043C99AGet@@YAHXZ"
+        "?Rva0043C99AGet@@YAHXZ",
+        "?Rva0043C99AGet@@YA_NXZ"
       ],
       "seed_tier": "A",
       "membership_hypothesis": null
@@ -1258981,7 +1258994,8 @@
       "parent": null,
       "object": "unknown",
       "accepted_names": [
-        "?checkForPatrol@ObjectOrderQueue@@QAEPBVArmorTemplate@@PAXPBV?$list@PAVCreateAHeroData@@V?$allocator@PAVCreateAHeroData@@@_STL@@@_STL@@@Z"
+        "?checkForPatrol@ObjectOrderQueue@@QAEPBVArmorTemplate@@PAXPBV?$list@PAVCreateAHeroData@@V?$allocator@PAVCreateAHeroData@@@_STL@@@_STL@@@Z",
+        "?checkForPatrol@ObjectOrderQueue@@QAEPBVArmorTemplate@@PAXPBV?$list@W4ObjectID@@V?$FreelistAllocator@W4ObjectID@@@@@_STL@@@Z"
       ],
       "seed_tier": "B",
       "membership_hypothesis": "hypothesis:legacy-membership"
@@ -1259420,7 +1259434,8 @@
       "object": "unknown",
       "accepted_names": [
         "?rva00548800@ArmorTemplate@@QAE_NPBV?$list@PAVCreateAHeroData@@V?$allocator@PAVCreateAHeroData@@@_STL@@@_STL@@@Z",
-        "?rva00548800@Rva00548800@@QAE_NPBV?$list@PAVCreateAHeroData@@V?$allocator@PAVCreateAHeroData@@@_STL@@@_STL@@@Z"
+        "?rva00548800@Rva00548800@@QAE_NPBV?$list@PAVCreateAHeroData@@V?$allocator@PAVCreateAHeroData@@@_STL@@@_STL@@@Z",
+        "?rva00548800@ArmorTemplate@@QAE_NPBV?$list@W4ObjectID@@V?$FreelistAllocator@W4ObjectID@@@@@_STL@@@Z"
       ],
       "seed_tier": "B",
       "membership_hypothesis": "hypothesis:legacy-membership"
@@ -2694062,8 +2694077,8 @@
       "proof_first": false,
       "extent_is_hypothesis": true,
       "refusals": [],
-      "owned_functions": 47,
-      "owned_bytes": 4058
+      "owned_functions": 46,
+      "owned_bytes": 4040
     },
     {
       "object_id": "O00006C44",
