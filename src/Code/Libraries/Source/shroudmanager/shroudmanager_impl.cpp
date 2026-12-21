@@ -293,6 +293,10 @@ void ShroudManagerImpl::rva0073CE90(Int cellX, Int cellY, Int radius, Int counte
 // FUNCTION: BFME2 0x0073E5A0 size=1181 name=?GetNearestGroupWithValue@ShroudManagerImpl@@QAE_NPBVCoord3D@@IHIPAU2@@Z evidence=X:retail PE exports class Coord3D: ??0Matrix4D@@QAE@ABVCoord3D@@@Z tier=B hypothesis:K
 
 // FUNCTION: BFME2 0x0073EA40 size=12 name=?getPlayerStatus_Rva0073EA40@ShroudManagerCell@@QAEHH@Z evidence=?:placeholder tier=B hypothesis:K
+Int ShroudManagerCell::getPlayerStatus_Rva0073EA40(Int playerIndex)
+{
+	return m_players[playerIndex].lookers;
+}
 
 // FUNCTION: BFME2 0x0073EA50 size=55 name=?adjustPlayerCounter008FC1F0@ShroudManagerCell@@QAEXHHH@Z evidence=N:ledger tier=B hypothesis:K
 void ShroudManagerCell::adjustPlayerCounter008FC1F0(Int playerIndex, Int counterIndex, Int delta)
