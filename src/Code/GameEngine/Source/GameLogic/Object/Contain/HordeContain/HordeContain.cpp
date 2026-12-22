@@ -71,6 +71,18 @@ void HordeContain::rva00468B24(Real value)
 		m_unk0x2EC = 90.0f;
 }
 // FUNCTION: BFME2 0x00468B5B size=129 name=?rva00468B5B@HordeContain@@UAEMM@Z evidence=?:placeholder tier=B hypothesis:mm1-neighbour-pointers-mixed
+Real HordeContain::rva00468B5B(Real value)
+{
+	Real radius = getObject()->getMajorRadius();
+	Real excess = __max(0.0f, m_unk0x2EC - radius);
+	if (excess <= 0.0f)
+		return value;
+	value *= 1.0f - m_unk0x2EC * 0.01f;
+	m_unk0x2EC *= 0.9f;
+	if (value > 6.0f)
+		value = 6.0f;
+	return value;
+}
 // FUNCTION: BFME2 0x00468BDC size=91 name=?rva00468BDC@HordeContain@@UAEXH@Z evidence=?:placeholder tier=B hypothesis:mm1-neighbour-pointers-mixed
 void HordeContain::rva00468BDC(Int value)
 {
